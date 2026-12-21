@@ -28,7 +28,7 @@ class MainActivity:Activity(){
   root.addView(head)
   val bar=LinearLayout(this).apply{orientation=LinearLayout.HORIZONTAL}
   val btn=Button(this).apply{text="Import TXT";setOnClickListener{startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT).apply{addCategory(Intent.CATEGORY_OPENABLE);type="*/*"},1)}}
-  search=EditText(this).apply{hint="Search chat";singleLine=true}
+  search=EditText(this).apply{hint="Search chat";maxLines=1;setSingleLine(true)}
   bar.addView(btn);bar.addView(search,LinearLayout.LayoutParams(0,-2,1f));root.addView(bar)
   status=TextView(this).apply{text="Import a WhatsApp exported chat (.txt)";setPadding(12,8,12,8)}
   root.addView(status)
